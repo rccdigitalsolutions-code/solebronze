@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sol Bronze &amp; Beleza | Bronzeamento, Manicure e Moda Praia em Botucatu</title>
+  <meta name="description" content="Sol Bronze & Beleza em Botucatu/SP: bronzeamento, manicure, pedicure e moda praia. Agende seu horário e confira nossos destaques de praia.">
+  <meta name="keywords" content="Sol Bronze & Beleza, bronzeamento em Botucatu, manicure em Botucatu, pedicure em Botucatu, moda praia em Botucatu, salão de bronzeamento em Botucatu">
+  <meta name="author" content="Sol Bronze & Beleza">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://solbronzeebeleza.com.br/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sol Bronze &amp; Beleza | Bronzeamento, Manicure e Moda Praia em Botucatu">
+  <meta property="og:description" content="Bronzeamento, cuidados com as unhas e moda praia em um só lugar, em Botucatu/SP.">
+  <meta property="og:image" content="assets/og.svg">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://solbronzeebeleza.com.br/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23080808'/><text y='72' x='50' text-anchor='middle' font-size='60' fill='%23D6A64B' font-family='Georgia'>S</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== FAIXA PROMOCIONAL ===================== -->
+  <div class="promo-bar" id="promoBar" hidden>
+    <div class="container promo-bar__inner">
+      <p id="promoBarText"></p>
+    </div>
+  </div>
+
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="header" id="topo">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo" aria-label="Sol Bronze & Beleza — Início">
+        <span class="logo__mark">S</span>
+        <span class="logo__text">
+          <strong>SOL BRONZE</strong>
+          <em>&amp; BELEZA</em>
+        </span>
+      </a>
+
+      <nav class="nav" id="mainNav" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#servico-bronzeamento">Bronzeamento</a></li>
+          <li><a href="#servico-manicure">Manicure</a></li>
+          <li><a href="#servico-pedicure">Pedicure</a></li>
+          <li><a href="#moda-praia">Moda Praia</a></li>
+          <li><a href="#agendamentos">Agendamentos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="cart-btn" id="cartBtn" type="button" aria-label="Abrir carrinho de compras">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M3 4h2l2.6 12.2a1.5 1.5 0 0 0 1.5 1.3h8.6a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/>
+            <circle cx="10" cy="20.5" r="1.2"/><circle cx="17.5" cy="20.5" r="1.2"/>
+          </svg>
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO / BANNERS ===================== -->
+    <section class="hero" id="inicio" aria-label="Destaque">
+      <div class="hero__slides" id="heroSlides"></div>
+      <div class="hero__dots" id="heroDots" role="tablist" aria-label="Selecionar destaque"></div>
+    </section>
+
+    <!-- ===================== SERVIÇOS ===================== -->
+    <section class="section" id="servicos">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow">Cuidado e beleza</span>
+          <h2 id="servicesTitle">NOSSOS SERVIÇOS</h2>
+          <div class="divider" aria-hidden="true"></div>
+        </header>
+        <div class="services" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== MODA PRAIA ===================== -->
+    <section class="section section--alt" id="moda-praia">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow">Loja virtual</span>
+          <h2 id="bestsellersTitle">DESTAQUES DA MODA PRAIA</h2>
+          <div class="divider" aria-hidden="true"></div>
+        </header>
+        <div class="filters" id="categoryFilters" role="group" aria-label="Filtrar categorias"></div>
+        <div class="products" id="productsGrid"></div>
+        <p class="empty-note" id="productsEmpty" hidden>Nenhum produto disponível nesta categoria no momento.</p>
+      </div>
+    </section>
+
+    <!-- ===================== GALERIA ===================== -->
+    <section class="section" id="galeria">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow">Resultados reais</span>
+          <h2 id="galleryTitle">REALCE SUA BELEZA. SINTA-SE INCRÍVEL.</h2>
+          <div class="divider" aria-hidden="true"></div>
+        </header>
+        <div class="gallery" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== AVALIAÇÕES ===================== -->
+    <section class="section section--alt" id="avaliacoes">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow">Avaliações</span>
+          <h2 id="testimonialsTitle">QUEM CONHECE, RECOMENDA!</h2>
+          <div class="divider" aria-hidden="true"></div>
+        </header>
+
+        <div class="rating-summary">
+          <div class="rating-summary__brand">
+            <span class="rating-summary__g" aria-hidden="true">G</span>
+            <div>
+              <strong id="ratingCompany">SOL BRONZE &amp; BELEZA</strong>
+              <p>Google Maps — avaliações públicas da empresa</p>
+            </div>
+          </div>
+          <div class="rating-summary__score">
+            <span class="rating-summary__number" id="ratingScore">5,0</span>
+            <div>
+              <div class="stars" id="ratingStars" aria-label="Nota 5 de 5"></div>
+              <span id="ratingCount">3 avaliações</span>
+            </div>
+          </div>
+          <a class="btn btn--ghost" id="ratingLink" href="https://maps.app.goo.gl/MxVcUsXNZ9zFq6749" target="_blank" rel="noopener">
+            VER TODAS AS AVALIAÇÕES NO GOOGLE
+          </a>
+        </div>
+
+        <div class="testimonials" id="testimonialsGrid"></div>
+        <p class="empty-note" id="testimonialsEmpty" hidden>
+          Depoimentos de clientes podem ser cadastrados pelo painel administrativo.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== AGENDAMENTOS ===================== -->
+    <section class="section" id="agendamentos">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow">Reserva online</span>
+          <h2 id="bookingTitle">AGENDE SEU MOMENTO DE BELEZA</h2>
+          <div class="divider" aria-hidden="true"></div>
+          <p class="section__lead">
+            Escolha o serviço, a data e o horário. Enviamos sua solicitação direto para o WhatsApp da empresa,
+            que confirmará a reserva.
+          </p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Tipos de agendamento">
+          <button class="tab is-active" id="tabBronze" role="tab" aria-selected="true" aria-controls="agendamento-bronze" type="button">
+            BRONZEAMENTO
+          </button>
+          <button class="tab" id="tabNails" role="tab" aria-selected="false" aria-controls="agendamento-unhas" type="button">
+            MANICURE &amp; PEDICURE
+          </button>
+        </div>
+
+        <!-- Agenda de bronzeamento -->
+        <div class="booking is-active" id="agendamento-bronze" role="tabpanel" aria-labelledby="tabBronze">
+          <div class="booking__grid">
+            <form class="form card" id="formBronze" novalidate>
+              <h3>AGENDE SEU MOMENTO DE BELEZA</h3>
+              <div class="form__row">
+                <label class="field">
+                  <span>Nome completo *</span>
+                  <input type="text" name="name" required autocomplete="name" placeholder="Seu nome completo">
+                </label>
+                <label class="field">
+                  <span>WhatsApp *</span>
+                  <input type="tel" name="whatsapp" required autocomplete="tel" placeholder="(14) 99999-9999">
+                </label>
+              </div>
+              <div class="form__row">
+                <label class="field">
+                  <span>Serviço desejado *</span>
+                  <select name="service" id="bronzeService" required></select>
+                </label>
+                <label class="field">
+                  <span>Tipo de bronzeamento</span>
+                  <select name="bronzeType" id="bronzeType"></select>
+                </label>
+              </div>
+              <div class="form__row">
+                <label class="field">
+                  <span>Data desejada *</span>
+                  <input type="date" name="date" id="bronzeDate" required>
+                </label>
+                <label class="field">
+                  <span>Horário desejado *</span>
+                  <select name="time" id="bronzeTime" required>
+                    <option value="">Selecione a data</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span>Observações</span>
+                <textarea name="notes" rows="3" placeholder="Alergias, preferências ou informações importantes"></textarea>
+              </label>
+              <button class="btn btn--gold btn--block" type="submit">SOLICITAR AGENDAMENTO PELO WHATSAPP</button>
+              <p class="form__hint">A solicitação será enviada ao WhatsApp da empresa para confirmação.</p>
+            </form>
+
+            <div class="calendar card" data-calendar="bronze">
+              <div class="calendar__head">
+                <button type="button" class="calendar__nav" data-cal-nav="-1" aria-label="Mês anterior">‹</button>
+                <strong class="calendar__month" data-cal-month></strong>
+                <button type="button" class="calendar__nav" data-cal-nav="1" aria-label="Próximo mês">›</button>
+              </div>
+              <div class="calendar__weekdays">
+                <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+              </div>
+              <div class="calendar__days" data-cal-days></div>
+              <ul class="calendar__legend">
+                <li><i class="dot dot--free"></i> Disponível</li>
+                <li><i class="dot dot--busy"></i> Sem horários</li>
+                <li><i class="dot dot--off"></i> Indisponível</li>
+              </ul>
+              <p class="calendar__note">Horários já reservados aparecem desativados na lista ao lado.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Agenda de manicure e pedicure -->
+        <div class="booking" id="agendamento-unhas" role="tabpanel" aria-labelledby="tabNails" hidden>
+          <div class="booking__grid">
+            <form class="form card" id="formNails" novalidate>
+              <h3>AGENDE SUA MANICURE OU PEDICURE</h3>
+              <div class="form__row">
+                <label class="field">
+                  <span>Nome completo *</span>
+                  <input type="text" name="name" required autocomplete="name" placeholder="Seu nome completo">
+                </label>
+                <label class="field">
+                  <span>WhatsApp *</span>
+                  <input type="tel" name="whatsapp" required autocomplete="tel" placeholder="(14) 99999-9999">
+                </label>
+              </div>
+              <label class="field">
+                <span>Serviço *</span>
+                <select name="service" id="nailsService" required></select>
+              </label>
+              <div class="form__row">
+                <label class="field">
+                  <span>Data desejada *</span>
+                  <input type="date" name="date" id="nailsDate" required>
+                </label>
+                <label class="field">
+                  <span>Horário desejado *</span>
+                  <select name="time" id="nailsTime" required>
+                    <option value="">Selecione a data</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span>Observações</span>
+                <textarea name="notes" rows="3" placeholder="Observações importantes para o atendimento"></textarea>
+              </label>
+              <button class="btn btn--gold btn--block" type="submit">SOLICITAR AGENDAMENTO PELO WHATSAPP</button>
+              <p class="form__hint">Agenda independente do bronzeamento. Confirmação pelo WhatsApp.</p>
+            </form>
+
+            <div class="calendar card" data-calendar="nails">
+              <div class="calendar__head">
+                <button type="button" class="calendar__nav" data-cal-nav="-1" aria-label="Mês anterior">‹</button>
+                <strong class="calendar__month" data-cal-month></strong>
+                <button type="button" class="calendar__nav" data-cal-nav="1" aria-label="Próximo mês">›</button>
+              </div>
+              <div class="calendar__weekdays">
+                <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+              </div>
+              <div class="calendar__days" data-cal-days></div>
+              <ul class="calendar__legend">
+                <li><i class="dot dot--free"></i> Disponível</li>
+                <li><i class="dot dot--busy"></i> Sem horários</li>
+                <li><i class="dot dot--off"></i> Indisponível</li>
+              </ul>
+              <p class="calendar__note">A agenda é gerenciada pela empresa, que confirma cada horário.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section class="section section--alt" id="contato">
+      <div class="container">
+        <header class="section__head">
+          <span class="eyebrow">Fale conosco</span>
+          <h2>CONTATO</h2>
+          <div class="divider" aria-hidden="true"></div>
+        </header>
+        <div class="contact">
+          <div class="card contact__card">
+            <h3>SOL BRONZE &amp; BELEZA</h3>
+            <ul class="contact__list" id="contactList"></ul>
+          </div>
+          <div class="card contact__card">
+            <h3>ATENDIMENTO</h3>
+            <p id="contactHours" class="contact__hours"></p>
+            <a class="btn btn--gold" id="contactWhats" href="#" target="_blank" rel="noopener">FALAR NO WHATSAPP</a>
+            <a class="btn btn--ghost" id="contactMaps" href="https://maps.app.goo.gl/MxVcUsXNZ9zFq6749" target="_blank" rel="noopener">VER NO GOOGLE MAPS</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" class="logo">
+          <span class="logo__mark">S</span>
+          <span class="logo__text"><strong>SOL BRONZE</strong><em>&amp; BELEZA</em></span>
+        </a>
+        <p id="footerAbout">Bronzeamento, cuidados com as unhas e moda praia em um só lugar, em Botucatu/SP.</p>
+        <div class="footer__social" id="footerSocial"></div>
+      </div>
+      <nav class="footer__col" aria-label="Links do rodapé">
+        <h3>NAVEGAÇÃO</h3>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#servico-bronzeamento">Bronzeamento</a></li>
+          <li><a href="#servico-manicure">Manicure</a></li>
+          <li><a href="#servico-pedicure">Pedicure</a></li>
+          <li><a href="#moda-praia">Moda Praia</a></li>
+          <li><a href="#agendamentos">Agendamentos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <h3>INFORMAÇÕES</h3>
+        <ul id="footerInfo"></ul>
+      </div>
+      <div class="footer__col">
+        <h3>ATENDIMENTO</h3>
+        <ul id="footerHours"></ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <p>© <span id="footerYear"></span> Sol Bronze &amp; Beleza — Botucatu/SP. Todos os direitos reservados.</p>
+        <p class="footer__legal">Os pedidos e agendamentos são confirmados diretamente pela empresa pelo WhatsApp.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== WHATSAPP FLUTUANTE ===================== -->
+  <a class="whatsapp-float" id="whatsappFloat" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true">
+      <path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.6 1.4 5.6 1.4h.2c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 22c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-4.9 1 1-4.7-.3-.5C5.6 18 5 16.5 5 15 5 9 10 4 16 4s11 5 11 11-5 10-11 10zm6.1-7.4c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.5 3.8 6 5.3.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.2-.3-.3-.6-.4z"/>
+    </svg>
+  </a>
+
+  <!-- ===================== CARRINHO ===================== -->
+  <div class="overlay" id="cartOverlay" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <header class="drawer__head">
+        <h2 id="cartTitle">SEU CARRINHO</h2>
+        <button type="button" class="icon-close" data-close="cart" aria-label="Fechar carrinho">✕</button>
+      </header>
+      <div class="drawer__body">
+        <div id="cartItems" class="cart-items"></div>
+        <p class="empty-note" id="cartEmpty">Seu carrinho está vazio. Confira os destaques da moda praia!</p>
+
+        <form id="checkoutForm" class="form form--checkout" hidden>
+          <h3>DADOS DO COMPRADOR</h3>
+          <label class="field"><span>Nome completo *</span>
+            <input type="text" name="customerName" required autocomplete="name" placeholder="Seu nome completo"></label>
+          <div class="form__row">
+            <label class="field"><span>Telefone / WhatsApp *</span>
+              <input type="tel" name="customerPhone" required autocomplete="tel" placeholder="(14) 99999-9999"></label>
+            <label class="field"><span>Cidade *</span>
+              <input type="text" name="customerCity" required autocomplete="address-level2" placeholder="Botucatu/SP"></label>
+          </div>
+
+          <h3>MODALIDADE DE ENTREGA</h3>
+          <div class="radios" id="deliveryOptions">
+            <label class="radio"><input type="radio" name="delivery" value="retirada" checked>
+              <span>Retirada no estabelecimento</span></label>
+            <label class="radio"><input type="radio" name="delivery" value="delivery">
+              <span>Delivery</span></label>
+          </div>
+          <p class="form__hint form__hint--warn" id="deliveryNote" hidden>Taxa de entrega a combinar com a empresa.</p>
+
+          <div id="addressFields" hidden>
+            <h3>ENDEREÇO DE ENTREGA</h3>
+            <div class="form__row">
+              <label class="field"><span>Endereço *</span>
+                <input type="text" name="street" autocomplete="address-line1" placeholder="Rua / Avenida"></label>
+              <label class="field field--sm"><span>Número *</span>
+                <input type="text" name="number" placeholder="Nº"></label>
+            </div>
+            <div class="form__row">
+              <label class="field"><span>Bairro *</span>
+                <input type="text" name="district" placeholder="Bairro"></label>
+              <label class="field"><span>Complemento</span>
+                <input type="text" name="complement" placeholder="Apto, bloco..."></label>
+            </div>
+          </div>
+
+          <h3>FORMA DE PAGAMENTO</h3>
+          <div class="radios" id="paymentOptions">
+            <label class="radio"><input type="radio" name="payment" value="Dinheiro" checked><span>Dinheiro</span></label>
+            <label class="radio"><input type="radio" name="payment" value="PIX"><span>PIX</span></label>
+            <label class="radio"><input type="radio" name="payment" value="Cartão de Débito"><span>Cartão de Débito</span></label>
+            <label class="radio"><input type="radio" name="payment" value="Cartão de Crédito"><span>Cartão de Crédito</span></label>
+          </div>
+          <p class="form__hint form__hint--warn" id="pixNote" hidden></p>
+          <label class="field" id="changeField">
+            <span>TROCO PARA</span>
+            <input type="text" name="changeFor" inputmode="decimal" placeholder="Ex.: 200,00">
+          </label>
+
+          <div class="totals" id="cartTotals"></div>
+          <button class="btn btn--gold btn--block" type="submit">GERAR COMPROVANTE DO PEDIDO</button>
+          <p class="form__hint">O pagamento é combinado e realizado diretamente com a empresa. Não há cobrança online.</p>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================== COMPROVANTE ===================== -->
+  <div class="overlay overlay--center" id="receiptOverlay" hidden>
+    <div class="receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receiptHeading">
+      <header class="drawer__head">
+        <h2 id="receiptHeading">COMPROVANTE DE PEDIDO</h2>
+        <button type="button" class="icon-close" data-close="receipt" aria-label="Fechar comprovante">✕</button>
+      </header>
+      <div class="receipt-modal__body">
+        <div id="receiptDoc" class="receipt"></div>
+        <div class="receipt-actions">
+          <button class="btn btn--ghost" type="button" id="btnPrint">IMPRIMIR COMPROVANTE</button>
+          <button class="btn btn--ghost" type="button" id="btnPdf">SALVAR COMO PDF</button>
+          <a class="btn btn--gold" id="btnSendWhats" href="#" target="_blank" rel="noopener">ENVIAR PEDIDO PELO WHATSAPP</a>
+        </div>
+        <p class="form__hint">Documento de pedido, não constitui nota fiscal nem comprovante de pagamento.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== LIGHTBOX ===================== -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lightbox__close" aria-label="Fechar imagem">✕</button>
+    <img id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+    <p id="lightboxCaption"></p>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

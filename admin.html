@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Administrativo | Sol Bronze &amp; Beleza</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23080808'/><text y='72' x='50' text-anchor='middle' font-size='60' fill='%23D6A64B' font-family='Georgia'>S</text></svg>">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- ===================== LOGIN ===================== -->
+  <div class="login" id="loginScreen">
+    <form class="login__box" id="loginForm" novalidate>
+      <span class="login__mark">S</span>
+      <h1>SOL BRONZE &amp; BELEZA</h1>
+      <p class="login__sub">PAINEL ADMINISTRATIVO</p>
+      <label class="field">
+        <span>Usuário</span>
+        <input type="text" id="loginUser" autocomplete="username" required placeholder="Informe o usuário">
+      </label>
+      <label class="field">
+        <span>Senha</span>
+        <input type="password" id="loginPass" autocomplete="current-password" required placeholder="Informe a senha">
+      </label>
+      <p class="login__error" id="loginError" hidden>Credenciais inválidas. Verifique usuário e senha.</p>
+      <button class="btn btn--gold btn--block" type="submit">ENTRAR</button>
+      <a class="login__back" href="index.html">← Voltar ao site</a>
+      <p class="login__note">Proteção básica de interface. Não utilize este painel para informações confidenciais.</p>
+    </form>
+  </div>
+
+  <!-- ===================== APLICATIVO ===================== -->
+  <div class="app" id="adminApp" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__mark">S</span>
+        <div><strong>SOL BRONZE</strong><em>&amp; BELEZA</em></div>
+      </div>
+      <nav class="sidebar__nav" aria-label="Menu administrativo">
+        <button class="nav-item is-active" data-view="dashboard">◆ Dashboard</button>
+        <button class="nav-item" data-view="banners">◆ Banners</button>
+        <button class="nav-item" data-view="images">◆ Imagens</button>
+        <button class="nav-item" data-view="products">◆ Produtos e categorias</button>
+        <button class="nav-item" data-view="services">◆ Serviços</button>
+        <button class="nav-item" data-view="apptBronze">◆ Agenda bronzeamento</button>
+        <button class="nav-item" data-view="apptNails">◆ Agenda manicure/pedicure</button>
+        <button class="nav-item" data-view="orders">◆ Pedidos</button>
+        <button class="nav-item" data-view="testimonials">◆ Avaliações</button>
+        <button class="nav-item" data-view="settings">◆ Configurações</button>
+        <button class="nav-item" data-view="backup">◆ Backup e restauração</button>
+      </nav>
+      <div class="sidebar__foot">
+        <a href="index.html" target="_blank" rel="noopener">Ver site ↗</a>
+        <button class="btn btn--ghost btn--sm" id="btnLogout" type="button">SAIR</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="topbar__burger" id="sidebarToggle" aria-label="Abrir menu">☰</button>
+        <h2 id="viewTitle">Dashboard</h2>
+        <span class="topbar__hint" id="viewHint">Dados salvos neste navegador</span>
+      </header>
+
+      <div class="content">
+
+        <!-- DASHBOARD -->
+        <section class="view" data-view="dashboard">
+          <div class="stats" id="statsGrid"></div>
+          <div class="panel">
+            <h3>Como funciona a gestão</h3>
+            <p class="muted">
+              Todo o conteúdo deste site é gravado no armazenamento local deste navegador. Para levar as
+              alterações a outro computador ou celular, use <strong>Backup e restauração → Exportar backup completo</strong>
+              e importe o arquivo .json no outro dispositivo.
+            </p>
+            <p class="muted">
+              Os pedidos e agendamentos feitos pelos visitantes ficam disponíveis apenas neste navegador.
+              Confirme cada horário diretamente com o cliente pelo WhatsApp.
+            </p>
+          </div>
+        </section>
+
+        <!-- BANNERS -->
+        <section class="view" data-view="banners" hidden>
+          <div class="toolbar">
+            <p class="muted">Gerencie os banners do topo do site: título, subtítulo, botões, imagem e ordem.</p>
+            <button class="btn btn--gold btn--sm" data-new="banner" type="button">+ NOVO BANNER</button>
+          </div>
+          <div class="list" id="bannersList"></div>
+        </section>
+
+        <!-- IMAGENS -->
+        <section class="view" data-view="images" hidden>
+          <div class="toolbar">
+            <p class="muted">Galeria de resultados e beleza exibida no site.</p>
+            <button class="btn btn--gold btn--sm" data-new="image" type="button">+ NOVA IMAGEM</button>
+          </div>
+          <div class="list list--grid" id="imagesList"></div>
+        </section>
+
+        <!-- PRODUTOS -->
+        <section class="view" data-view="products" hidden>
+          <div class="toolbar">
+            <p class="muted">Categorias da loja de moda praia.</p>
+            <button class="btn btn--ghost btn--sm" data-new="category" type="button">+ NOVA CATEGORIA</button>
+          </div>
+          <div class="list" id="categoriesList"></div>
+
+          <div class="toolbar toolbar--spaced">
+            <p class="muted">Produtos cadastrados.</p>
+            <button class="btn btn--gold btn--sm" data-new="product" type="button">+ NOVO PRODUTO</button>
+          </div>
+          <div class="list" id="productsList"></div>
+        </section>
+
+        <!-- SERVIÇOS -->
+        <section class="view" data-view="services" hidden>
+          <div class="toolbar">
+            <p class="muted">Bronzeamento, manicure e pedicure: preço, duração, descrição e foto.</p>
+            <button class="btn btn--gold btn--sm" data-new="service" type="button">+ NOVO SERVIÇO</button>
+          </div>
+          <div class="list" id="servicesList"></div>
+
+          <div class="toolbar toolbar--spaced">
+            <p class="muted">Tipos de bronzeamento oferecidos no agendamento.</p>
+            <button class="btn btn--ghost btn--sm" data-new="bronzeType" type="button">+ NOVO TIPO</button>
+          </div>
+          <div class="list" id="bronzeTypesList"></div>
+        </section>
+
+        <!-- AGENDA BRONZEAMENTO -->
+        <section class="view" data-view="apptBronze" hidden>
+          <div class="toolbar">
+            <p class="muted">Solicitações recebidas pela agenda de bronzeamento.</p>
+            <div class="toolbar__actions">
+              <select class="select" id="filterBronzeStatus">
+                <option value="">Todos os status</option>
+                <option>Pendente</option><option>Confirmado</option>
+                <option>Cancelado</option><option>Concluído</option>
+              </select>
+            </div>
+          </div>
+          <div class="list" id="apptBronzeList"></div>
+        </section>
+
+        <!-- AGENDA UNHAS -->
+        <section class="view" data-view="apptNails" hidden>
+          <div class="toolbar">
+            <p class="muted">Solicitações da agenda de manicure e pedicure.</p>
+            <div class="toolbar__actions">
+              <select class="select" id="filterNailsStatus">
+                <option value="">Todos os status</option>
+                <option>Pendente</option><option>Confirmado</option>
+                <option>Cancelado</option><option>Concluído</option>
+              </select>
+            </div>
+          </div>
+          <div class="list" id="apptNailsList"></div>
+        </section>
+
+        <!-- PEDIDOS -->
+        <section class="view" data-view="orders" hidden>
+          <div class="toolbar">
+            <p class="muted">Pedidos registrados neste navegador.</p>
+            <div class="toolbar__actions">
+              <select class="select" id="filterOrderStatus">
+                <option value="">Todos os status</option>
+                <option>Aguardando confirmação</option><option>Confirmado</option>
+                <option>Em preparação</option><option>Saiu para entrega</option>
+                <option>Concluído</option><option>Cancelado</option>
+              </select>
+            </div>
+          </div>
+          <div class="list" id="ordersList"></div>
+        </section>
+
+        <!-- AVALIAÇÕES -->
+        <section class="view" data-view="testimonials" hidden>
+          <div class="toolbar">
+            <p class="muted">Depoimentos cadastrados no site (identificados como depoimentos da empresa, não como avaliações do Google).</p>
+            <button class="btn btn--gold btn--sm" data-new="testimonial" type="button">+ NOVO DEPOIMENTO</button>
+          </div>
+          <div class="list" id="testimonialsList"></div>
+        </section>
+
+        <!-- CONFIGURAÇÕES -->
+        <section class="view" data-view="settings" hidden>
+          <form class="panel form" id="settingsForm">
+            <h3>DADOS DA EMPRESA</h3>
+            <div class="grid2">
+              <label class="field"><span>Nome</span><input name="legalName"></label>
+              <label class="field"><span>Telefone</span><input name="phone"></label>
+              <label class="field"><span>WhatsApp (somente números, com DDI)</span><input name="whatsapp" placeholder="5514997567946"></label>
+              <label class="field"><span>Mensagem inicial do WhatsApp</span><input name="whatsappMessage"></label>
+              <label class="field"><span>Endereço</span><input name="address"></label>
+              <label class="field"><span>Bairro</span><input name="district"></label>
+              <label class="field"><span>Cidade/UF</span><input name="city"></label>
+              <label class="field"><span>CEP</span><input name="cep"></label>
+              <label class="field"><span>Instagram (URL)</span><input name="instagram" placeholder="https://instagram.com/..."></label>
+              <label class="field"><span>Facebook (URL)</span><input name="facebook" placeholder="https://facebook.com/..."></label>
+              <label class="field"><span>Google Maps (URL)</span><input name="mapsUrl"></label>
+              <label class="field"><span>E-mail</span><input name="email"></label>
+              <label class="field"><span>Chave PIX (exibida ao cliente no checkout)</span>
+                <input name="pixKey" placeholder="CPF/CNPJ, e-mail, telefone ou chave aleatória"></label>
+            </div>
+            <label class="field"><span>Horários de atendimento (texto exibido no site)</span>
+              <textarea name="hoursText" rows="2"></textarea></label>
+
+            <h3>LOGOTIPO DA EMPRESA</h3>
+            <div id="logoField"></div>
+            <p class="muted">Enviado no cabeçalho e no rodapé do site. Deixe vazio para usar a marca padrão “SOL BRONZE &amp; BELEZA”.</p>
+
+            <h3>FAIXA PROMOCIONAL</h3>
+            <div class="grid2">
+              <label class="field field--check"><input type="checkbox" name="promoEnabled"><span>Exibir faixa promocional</span></label>
+              <label class="field"><span>Texto da faixa</span><input name="promoText"></label>
+              <label class="field"><span>Link da faixa</span><input name="promoLink" placeholder="#agendamentos"></label>
+            </div>
+
+            <h3>AVALIAÇÕES DO GOOGLE</h3>
+            <div class="grid3">
+              <label class="field"><span>Nota</span><input name="ratingScore" placeholder="5,0"></label>
+              <label class="field"><span>Total de avaliações</span><input name="ratingCount" type="number" min="0"></label>
+              <label class="field"><span>Link do perfil</span><input name="ratingUrl"></label>
+            </div>
+
+            <h3>SEO</h3>
+            <label class="field"><span>Título SEO</span><input name="seoTitle"></label>
+            <label class="field"><span>Meta description</span><textarea name="seoDescription" rows="2"></textarea></label>
+            <label class="field"><span>Palavras-chave</span><textarea name="seoKeywords" rows="2"></textarea></label>
+
+            <h3>TÍTULOS DAS SEÇÕES</h3>
+            <div class="grid3">
+              <label class="field"><span>Serviços</span><input name="servicesTitle"></label>
+              <label class="field"><span>Moda praia</span><input name="cartTitle"></label>
+              <label class="field"><span>Galeria</span><input name="galleryTitle"></label>
+              <label class="field"><span>Avaliações</span><input name="testimonialsTitle"></label>
+              <label class="field"><span>Aviso de entrega</span><input name="deliveryNote"></label>
+            </div>
+
+            <h3>HORÁRIOS E DISPONIBILIDADE — AGENDA DE BRONZEAMENTO</h3>
+            <div class="grid3" id="schedBronzeFields"></div>
+
+            <h3>HORÁRIOS E DISPONIBILIDADE — AGENDA DE MANICURE/PEDICURE</h3>
+            <div class="grid3" id="schedNailsFields"></div>
+
+            <h3>DIAS E HORÁRIOS DE ATENDIMENTO</h3>
+            <div class="grid2" id="hoursFields"></div>
+            <p class="muted">Defina o funcionamento por dia da semana. Deixe o horário vazio para considerar o dia fechado.</p>
+
+            <div class="form__actions">
+              <button class="btn btn--gold" type="submit">SALVAR CONFIGURAÇÕES</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- BACKUP -->
+        <section class="view" data-view="backup" hidden>
+          <div class="panel">
+            <h3>EXPORTAR BACKUP COMPLETO</h3>
+            <p class="muted">Gera um arquivo .json com configurações, banners, imagens (em Base64), produtos, categorias,
+              serviços, agendamentos, depoimentos, pedidos e personalizações visuais.</p>
+            <button class="btn btn--gold" id="btnExport" type="button">EXPORTAR BACKUP COMPLETO</button>
+          </div>
+
+          <div class="panel">
+            <h3>IMPORTAR BACKUP JSON</h3>
+            <p class="muted">Restaura todos os dados de um arquivo exportado anteriormente. Arquivos inválidos
+              nunca apagam os dados atuais.</p>
+            <label class="btn btn--ghost" for="importFile">IMPORTAR BACKUP JSON</label>
+            <input type="file" id="importFile" accept="application/json,.json" hidden>
+            <p class="muted" id="importStatus">Nenhum arquivo selecionado.</p>
+          </div>
+
+          <div class="panel panel--danger">
+            <h3>RESTAURAÇÃO DE FÁBRICA</h3>
+            <p class="muted">Apaga todas as alterações deste navegador e retorna ao conteúdo inicial do site.</p>
+            <button class="btn btn--danger" id="btnReset" type="button">RESTAURAR PADRÕES</button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL DE FORMULÁRIOS ===================== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal__head">
+        <h3 id="modalTitle">Editar</h3>
+        <button type="button" class="modal__close" data-modal-close aria-label="Fechar">✕</button>
+      </header>
+      <form class="modal__body" id="modalForm"></form>
+      <footer class="modal__foot">
+        <button class="btn btn--ghost btn--sm" type="button" data-modal-close>CANCELAR</button>
+        <button class="btn btn--gold btn--sm" type="submit" form="modalForm">SALVAR</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ===================== VISUALIZAÇÃO DE PEDIDO ===================== -->
+  <div class="modal" id="orderModal" hidden>
+    <div class="modal__box modal__box--wide" role="dialog" aria-modal="true">
+      <header class="modal__head">
+        <h3>Pedido</h3>
+        <button type="button" class="modal__close" data-order-close aria-label="Fechar">✕</button>
+      </header>
+      <div class="modal__body" id="orderBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
